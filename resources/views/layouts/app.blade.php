@@ -10,6 +10,42 @@
         .navbar-custom .nav-link, .navbar-custom .navbar-brand { color: white; }
     </style>
 </head>
+<style>
+    /* Efek Fade In saat halaman dimuat */
+    body {
+        animation: fadeInPage 0.8s ease-in-out;
+        background-color: #f8f9fa; /* Warna dasar biar gak terlalu putih */
+    }
+
+    @keyframes fadeInPage {
+        from { opacity: 0; transform: translateY(5px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Modern Indigo Theme untuk Navbar & Tombol */
+    .navbar {
+        background: linear-gradient(135deg, #4e73df 0%, #224abe 100%) !important;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+        border: none;
+        transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(78,115,223,0.4);
+    }
+    
+    /* Custom Sidebar/Card untuk Admin */
+    .card {
+        border-radius: 15px;
+        border: none;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+</style>
 <body class="bg-light">
     <nav class="navbar navbar-expand-lg navbar-custom mb-4 shadow-sm">
         <div class="container">
@@ -41,4 +77,21 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
+<script>
+    // Memberikan efek fade out saat user klik link (pindah halaman)
+    document.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            if (this.hostname === window.location.hostname && !this.hash) {
+                e.preventDefault();
+                let url = this.href;
+                document.body.style.opacity = '0';
+                document.body.style.transition = '0.5s';
+                setTimeout(() => {
+                    window.location.href = url;
+                }, 500);
+            }
+        });
+    });
+</script>
 </html>

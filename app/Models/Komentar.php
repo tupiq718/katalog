@@ -2,13 +2,21 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Komentar extends Model
 {
     use HasFactory;
-    protected $fillable = ['user_id', 'produk_id', 'isi_komentar'];
+
+    // Tambahkan 'balasan_admin' ke dalam array fillable ini
+    protected $fillable = [
+        'produk_id', 
+        'user_id', 
+        'isi_komentar', 
+        'rating', 
+        'balasan_admin' // WAJIB ADA AGAR BISA DISIMPAN
+    ];
 
     public function user()
     {
